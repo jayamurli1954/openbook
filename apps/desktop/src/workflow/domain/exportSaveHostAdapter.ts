@@ -27,12 +27,15 @@ import {
   type SaveAsHostOutcome,
   type SaveAsHostRequest,
 } from "./saveAsHostAdapter.js";
+import type { PdfProfile } from "@openbook/pdf/print-profile";
 
 export interface ExportSaveHostRequest {
   readonly format: ExportFormat;
   readonly suggestedTitle: string;
   readonly signal?: AbortSignal;
   readonly verificationMode?: "fast" | "verified";
+  /** ADR-0042: for "pdf", a paperback interior instead of the reading PDF. */
+  readonly pdfProfile?: PdfProfile;
 }
 
 export type ExportSaveHostResult =
@@ -137,6 +140,7 @@ export class ExportSaveHostAdapter implements IExportSaveHostAdapter {
       ...(request.verificationMode === undefined
         ? {}
         : { verificationMode: request.verificationMode }),
+      ...(request.pdfProfile === undefined ? {} : { pdfProfile: request.pdfProfile }),
     };
 
     let exportResult: ExportHostResult;

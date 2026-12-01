@@ -12,7 +12,7 @@ function fakeCoordinator() {
   const result = {
     epub: { format: "epub" as const, bytes: new Uint8Array([1]), diagnostics: [] },
     html: { format: "html" as const, html: "<!DOCTYPE html>", files: [], diagnostics: [] },
-    pdf: { format: "pdf" as const, bytes: new Uint8Array([2]), typstSource: "", diagnostics: [] },
+    pdf: { format: "pdf" as const, bytes: new Uint8Array([2]), pageCount: 1, profile: { kind: "reading" as const }, typstSource: "", diagnostics: [] },
   };
   const coordinator: ExportCoordinatorPort = {
     async exportEpub(options) {

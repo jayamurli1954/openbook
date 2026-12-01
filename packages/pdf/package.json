@@ -9,6 +9,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./print-profile": {
+      "types": "./dist/print-profile.d.ts",
+      "import": "./dist/print-profile.js"
+    },
     "./packaging/inventory.json": "./packaging/inventory.json"
   },
   "files": [

@@ -14,6 +14,12 @@ import type {
 } from "../workflow/domain/exportSaveHostAdapter.js";
 import type { SaveAsHostErrorCode } from "../workflow/domain/saveAsHostAdapter.js";
 import { DesktopStudioError } from "../domain/desktopStudioCoordinator.js";
+import type { PdfPrintProfile } from "@openbook/pdf/print-profile";
+import {
+  PRINT_PAGE_LIMIT_MESSAGE,
+  paperbackSuggestedTitle,
+  summarizePaperbackExport,
+} from "../workflow/domain/paperbackExport.js";
 
 export type ExportUiPhase =
   | "idle"
@@ -90,8 +96,10 @@ export class DesktopExportController {
 
   async exportFormat(
     format: ExportFormat,
-    options?: { signal?: AbortSignal },
+    options?: { signal?: AbortSignal; pdfProfile?: PdfPrintProfile },
   ): Promise<ExportUiStatus> {
+    // ADR-0042 Slice 3: a paperback interior is a PDF with a print profile.
+    const paperback = format === "pdf" ? options?.pdfProfile : undefined;
     const stage = this.#getStage();
     if (!isExportStage(stage)) {
       return {
@@ -104,7 +112,10 @@ export class DesktopExportController {
 
     const request: ExportSaveHostRequest = {
       format,
-      suggestedTitle: this.#getSuggestedTitle().trim() || "Untitled Book",
+      suggestedTitle: paperback
+        ? paperbackSuggestedTitle(this.#getSuggestedTitle(), paperback)
+        : this.#getSuggestedTitle().trim() || "Untitled Book",
+      ...(paperback ? { pdfProfile: paperback } : {}),
       ...(options?.signal === undefined ? {} : { signal: options.signal }),
       ...(format === "epub"
         ? {
@@ -126,19 +137,27 @@ export class DesktopExportController {
     }
 
     if (result.ok) {
+      const exported = result.exportResult;
       return {
         phase: "succeeded",
         format,
         path: result.path,
-        message: `Exported ${format.toUpperCase()} to ${result.path}`,
+        message:
+          paperback && exported.format === "pdf"
+            ? `${summarizePaperbackExport({ pageCount: exported.pageCount, profile: paperback, diagnostics: exported.diagnostics })} Saved to ${result.path}`
+            : `Exported ${format.toUpperCase()} to ${result.path}`,
       };
     }
 
     if (result.stage === "export") {
+      const message = messageFromUnknown(result.error);
+      if (paperback && message.includes(PRINT_PAGE_LIMIT_MESSAGE)) {
+        return { phase: "failed", format, code: "PRINT_PAGE_LIMIT_EXCEEDED", message: `PRINT_PAGE_LIMIT_EXCEEDED: ${PRINT_PAGE_LIMIT_MESSAGE}` };
+      }
       return {
         phase: "failed",
         format,
-        message: messageFromUnknown(result.error),
+        message,
         code:
           result.error instanceof DesktopStudioError
             ? result.error.code

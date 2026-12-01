@@ -56,6 +56,8 @@ test("maps successful Save-As path into a success status", async () => {
         exportResult: {
           format: "pdf",
           bytes: new Uint8Array([2]),
+          pageCount: 1,
+          profile: { kind: "reading" },
           typstSource: "",
           diagnostics: [],
         },
