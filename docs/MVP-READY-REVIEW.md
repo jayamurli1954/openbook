@@ -1,6 +1,6 @@
 # OpenBook — MVP-READY Gate Review
 
-- **Status:** Review: **not yet declared**. Three gaps remain (§4). The maintainer decides how to close them (§6).
+- **Status:** Review: **not yet declared**. Three gaps remain (§4); the maintainer chose to close them before declaring (§6).
 - **Date:** 2026-12-01
 - **Baseline:** `main` at `efc16b4` (PR #218, ADR-0042 closed)
 - **Authority:** ROADMAP.md §3, Phase 1 — MVP Acceptance Gate (`MVP-READY`)
@@ -63,7 +63,10 @@ The gate's workflow is *create book → chapters → write → design → metada
 - Signing and multi-OS packaging (`docs/FOUNDATION-READY-DETERMINATION.md` §4 already records the formal position)
 - Paperback page padding, cover wraps, bleed (Phase 2)
 
-## 6. Decision for the maintainer
+## 6. Decision
+
+**Decided 2026-12-01 by the maintainer: "Close gaps first."** G2 and G3 get one proposal and slice; G1 is the maintainer's walkthrough; then `docs/MVP-READY-DETERMINATION.md`. The options considered:
+
 
 **How should Phase 1 be closed?**
 
