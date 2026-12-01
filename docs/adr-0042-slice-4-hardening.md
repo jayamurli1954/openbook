@@ -1,6 +1,6 @@
 # ADR-0042 Slice 4: Paperback PDF Hardening and Closure — Implementation Proposal
 
-- **Status:** In progress (this PR)
+- **Status:** Implemented on main (PR #217)
 - **Date:** 2026-12-01
 - **Parent architecture:** ADR-0042 — Print-Ready Paperback PDF Architecture, §4 invariants, §7 Slice 4
 - **Scope:** end-to-end English and Kannada tests of the whole paperback path, the maintainer's book exported through the app and compared with the file uploaded to KDP, the KDP Print Previewer check, and closure of the ADR-0042 sequence
