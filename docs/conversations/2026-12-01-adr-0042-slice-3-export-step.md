@@ -22,6 +22,7 @@ Slices 1–2 (PRs #211, #213) added the print profile and the picture check to t
 ## Outcomes
 
 - Branch `feat/adr-0042-slice-3-export-step`.
+- Merged as PR #215 (merge commit `88b95dd`) on 2026-12-01 after the maintainer authorized the merge; all four checks passed.
 - Desktop: 552 tests pass, including the end-to-end paperback export with Typst in English and Kannada.
 - **Real book:** 69 pages at 5.5 × 8.5 in; "21 pictures print at 220–241 dpi. They should look fine; 300 dpi is ideal."
 - **Running app:** the four export cards, and the trim list starting at 5.5 × 8.5 in.

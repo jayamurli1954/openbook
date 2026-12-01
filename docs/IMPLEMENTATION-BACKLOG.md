@@ -2,7 +2,7 @@
 
 - **Status:** Planning backlog only
 - **Date:** 2026-10-14
-- **Reconciled to:** `main` at `3df209b` after ADR-0042 Slice 2 (#213)
+- **Reconciled to:** `main` at `88b95dd` after ADR-0042 Slice 3 (#215)
 - **Rule:** Nothing here is authorized merely by appearing on this list. Each major area needs its architecture gate. Do not expand beyond authorized foundation slices without a new authorization.
 
 Related: `docs/FOUNDATION-READINESS-REPORT.md`, `docs/decisions/ARCHITECTURE-DECISION-INDEX.md`, `docs/adr/0014-end-to-end-book-production-workflow-architecture.md`, `docs/adr/0018-book-doctor-validation-coordinator-architecture.md`, `docs/adr/0028-release-compliance-architecture.md`, `docs/adr/0029-project-package-filesystem-persistence-architecture.md`.
@@ -163,7 +163,8 @@ PHASE 1 MVP (GUIDED BOOK CREATION)
 ├── Selection + ADR-0042 (print-ready paperback PDF) [DONE — PR #209; accepted]
 ├── ADR-0042 Slice 1 (print profile in the PDF engine) [DONE — PR #211]
 ├── ADR-0042 Slice 2 (picture check for print) [DONE — PR #213]
-├── ADR-0042 Slice 3 (Export step: paperback choice) [IN PROGRESS — this PR]
+├── ADR-0042 Slice 3 (Export step: paperback choice) [DONE — PR #215]
+├── ADR-0042 Slice 4 (hardening, closure) [NEXT — awaits authorization]
 │
 DTP & TYPOGRAPHY (FUTURE)
 ├── page model                   [requirements exist; NOT STARTED]
