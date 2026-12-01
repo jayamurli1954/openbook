@@ -1,6 +1,6 @@
 # ADR-0042 Slice 2: Picture Check for Print — Implementation Proposal
 
-- **Status:** In progress (this PR)
+- **Status:** Implemented on main (PR #213)
 - **Date:** 2026-11-05
 - **Parent architecture:** ADR-0042 — Print-Ready Paperback PDF Architecture, §2.2, §4 invariant 5, §7 Slice 2
 - **Scope:** after a paperback PDF is built, measure each picture's resolution at the size it is actually printed, and report low ones as warnings. Engine only; showing them in the Export step is Slice 3.

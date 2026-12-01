@@ -27,6 +27,7 @@ Slice 1 (PR #211) added the print profile. The Slice 2 proposal asked whether pi
 ## Outcomes
 
 - Branch `feat/adr-0042-slice-2-picture-check`.
+- Merged as PR #213 (merge commit `3df209b`) on 2026-12-01 after the maintainer authorized the merge; all four checks passed.
 - `@openbook/pdf`: 43 tests pass.
 - **Real book at 5.5 × 8.5 in:**
   - every picture's dpi matches PyMuPDF for all 26 pictures;
