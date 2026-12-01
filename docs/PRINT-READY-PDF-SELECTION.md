@@ -1,6 +1,6 @@
 # Next Domain Selection: Print-Ready Paperback PDF
 
-- **Status:** Selected; ADR-0042 accepted (PR #209); Slice 1 done on main (PR #211, `docs/adr-0042-slice-1-print-profile.md`); Slice 2 done on main (PR #213, `docs/adr-0042-slice-2-picture-check.md`); Slice 3 done on main (PR #215, `docs/adr-0042-slice-3-export-step.md`); Slice 4 (hardening and closure) in progress (`docs/adr-0042-slice-4-hardening.md`, `docs/adr-0042-closure-reconciliation.md`)
+- **Status:** Selected; ADR-0042 accepted (PR #209); Slice 1 done on main (PR #211, `docs/adr-0042-slice-1-print-profile.md`); Slice 2 done on main (PR #213, `docs/adr-0042-slice-2-picture-check.md`); Slice 3 done on main (PR #215, `docs/adr-0042-slice-3-export-step.md`); Slice 4 (hardening and closure) done on main (PR #217, `docs/adr-0042-slice-4-hardening.md`); ADR-0042 closed — see `docs/adr-0042-closure-reconciliation.md`
 - **Date:** 2026-11-05
 - **Baseline:** `main` at `6b5ba06` (PR #208 — ADR-0041 Kindle Previewer result)
 - **Prior records:** `docs/adr-0041-closure-reconciliation.md` (§4 real-book check, §6 Kindle); `docs/adr-0038-closure-reconciliation.md` (§7 "leave the cover out" PDF deferred)

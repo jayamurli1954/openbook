@@ -1,6 +1,6 @@
 # ADR-0042 Print-Ready Paperback PDF — Closure & Reconciliation
 
-- **Status:** Implementation-complete with Slice 4 (this PR); closure/reconciliation record
+- **Status:** Implementation-complete (Slice 4 merged in PR #217, `27a912e`); closure/reconciliation record
 - **Date:** 2026-12-01
 - **Baseline:** `main` at `644e3d0` plus Slice 4; pre-ADR-0042 `main` is `6b5ba06`
 - **Implementation authorization:** Completed for the four approved ADR-0042 slices; no further ADR-0042 slice is authorized by this record
@@ -13,7 +13,7 @@
 | 1 | Print profile in the PDF engine | Done — PR #211 (status PR #212) |
 | 2 | Picture check for print | Done — PR #213 (status PR #214) |
 | 3 | Paperback PDF in the Export step | Done — PR #215 (status PR #216) |
-| 4 | Hardening, real-book check, closure | Done — this PR |
+| 4 | Hardening, real-book check, closure | Done — PR #217 (status PR closes the sequence) |
 
 ## 2. Invariants (ADR-0042 §4)
 

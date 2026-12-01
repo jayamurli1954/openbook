@@ -1,6 +1,6 @@
 # ADR-0042: Print-Ready Paperback PDF Architecture
 
-- **Status:** Accepted (PR #209); trim-size storage decided (maintainer, 2026-11-05: "Per book, this computer"); Slices 1–4 implemented (PRs #211, #213, #215, and the Slice 4 PR); sequencing closed — see `docs/adr-0042-closure-reconciliation.md`
+- **Status:** Accepted (PR #209); trim-size storage decided (maintainer, 2026-11-05: "Per book, this computer"); Slices 1–4 implemented (PRs #211, #213, #215, #217); sequencing closed — see `docs/adr-0042-closure-reconciliation.md`
 - **Date:** 2026-11-05
 - **Phase:** ROADMAP Phase 2 print, narrowed to flow-based paperback interiors
 - **Area:** PDF Publishing Engine / Desktop Export
