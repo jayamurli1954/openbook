@@ -164,7 +164,7 @@ PHASE 1 MVP (GUIDED BOOK CREATION)
 ├── ADR-0042 Slice 1 (print profile in the PDF engine) [DONE — PR #211]
 ├── ADR-0042 Slice 2 (picture check for print) [DONE — PR #213]
 ├── ADR-0042 Slice 3 (Export step: paperback choice) [DONE — PR #215]
-├── ADR-0042 Slice 4 (hardening, closure) [NEXT — awaits authorization]
+├── ADR-0042 Slice 4 (hardening, closure) [IN PROGRESS — this PR; closes the sequence]
 ├── Write header section-title fix       [IN PROGRESS — ADR-0039 presentation]
 │
 DTP & TYPOGRAPHY (FUTURE)
