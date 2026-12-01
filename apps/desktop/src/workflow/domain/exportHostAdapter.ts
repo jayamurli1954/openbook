@@ -13,6 +13,7 @@ import type {
   PdfExportOptions,
   PdfExportResult,
 } from "../../domain/desktopStudioCoordinator.js";
+import type { PdfProfile } from "@openbook/pdf/print-profile";
 
 export type ExportFormat = "epub" | "html" | "pdf";
 
@@ -20,6 +21,8 @@ export interface ExportHostRequest {
   readonly format: ExportFormat;
   readonly signal?: AbortSignal;
   readonly verificationMode?: "fast" | "verified";
+  /** ADR-0042: for "pdf", a paperback interior instead of the reading PDF. */
+  readonly pdfProfile?: PdfProfile;
 }
 
 export type ExportHostResult =
@@ -56,7 +59,10 @@ export class ExportHostAdapter implements IExportHostAdapter {
       case "html":
         return this.#coordinator.exportHtml({ signal: request.signal });
       case "pdf":
-        return this.#coordinator.exportPdf({ signal: request.signal });
+        return this.#coordinator.exportPdf({
+          signal: request.signal,
+          ...(request.pdfProfile === undefined ? {} : { profile: request.pdfProfile }),
+        });
     }
   }
 }

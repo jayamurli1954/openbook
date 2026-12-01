@@ -163,7 +163,7 @@ PHASE 1 MVP (GUIDED BOOK CREATION)
 ├── Selection + ADR-0042 (print-ready paperback PDF) [DONE — PR #209; accepted]
 ├── ADR-0042 Slice 1 (print profile in the PDF engine) [DONE — PR #211]
 ├── ADR-0042 Slice 2 (picture check for print) [DONE — PR #213]
-├── ADR-0042 Slice 3 (Export step: paperback choice) [NEXT — awaits authorization]
+├── ADR-0042 Slice 3 (Export step: paperback choice) [IN PROGRESS — this PR]
 │
 DTP & TYPOGRAPHY (FUTURE)
 ├── page model                   [requirements exist; NOT STARTED]

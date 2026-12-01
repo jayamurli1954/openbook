@@ -13,6 +13,8 @@ import ExportPanel from "./ExportPanel";
 export interface PublishStepProps {
   readonly summary: BookCheckSummary;
   readonly exportController: DesktopExportController;
+  /** ADR-0042: the book's project id, for remembering its paperback size on this computer. */
+  readonly bookKey: string | null;
   readonly onCheck: () => Promise<void>;
   readonly onOpenSection: (sectionId: string) => void;
 }
@@ -20,6 +22,7 @@ export interface PublishStepProps {
 export default function PublishStep({
   summary,
   exportController,
+  bookKey,
   onCheck,
   onOpenSection,
 }: PublishStepProps) {
@@ -95,7 +98,7 @@ export default function PublishStep({
         ) : null}
       </section>
 
-      <ExportPanel controller={exportController} ready={ready} />
+      <ExportPanel controller={exportController} ready={ready} bookKey={bookKey} />
     </section>
   );
 }
