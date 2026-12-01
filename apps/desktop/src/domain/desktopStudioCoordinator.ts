@@ -55,7 +55,7 @@ import {
   type HtmlPublicationFile,
   type PublishingDiagnostic as HtmlPublishingDiagnostic,
 } from "@openbook/html";
-import type { PdfPublication, PublishingDiagnostic as PdfPublishingDiagnostic } from "@openbook/pdf";
+import type { PdfProfile, PdfPublication, PublishingDiagnostic as PdfPublishingDiagnostic } from "@openbook/pdf";
 import type { ValidationReport, ValidatorService } from "@openbook/validator";
 import {
   IMPORTED_IMAGE_PLACEHOLDER_PREFIX,
@@ -181,7 +181,10 @@ export interface EpubExportOptions extends BaseExportOptions {
 
 export interface HtmlExportOptions extends BaseExportOptions {}
 
-export interface PdfExportOptions extends BaseExportOptions {}
+export interface PdfExportOptions extends BaseExportOptions {
+  /** ADR-0042: reading PDF (default) or a paperback interior at a trim size. */
+  readonly profile?: PdfProfile;
+}
 
 export interface EpubExportResult {
   readonly format: "epub";
@@ -200,6 +203,8 @@ export interface HtmlExportResult {
 export interface PdfExportResult {
   readonly format: "pdf";
   readonly bytes: Uint8Array;
+  readonly pageCount: number;
+  readonly profile: PdfProfile;
   readonly typstSource: string;
   readonly diagnostics: readonly PdfPublishingDiagnostic[];
 }
@@ -214,6 +219,7 @@ export interface IPdfPublisher {
     options: {
       assetResolver: AssetResolver;
       signal?: AbortSignal;
+      profile?: PdfProfile;
     },
   ): Promise<PdfPublication>;
 }
@@ -646,13 +652,17 @@ export class DesktopStudioCoordinator implements IDesktopStudioCoordinator {
   async exportPdf(options?: PdfExportOptions): Promise<PdfExportResult> {
     return this.#runExportJob("pdf", options?.signal, async () => {
       const book = this.#session.getBook();
+      const profile: PdfProfile = options?.profile ?? { kind: "reading" };
       const publication = await this.#pdfPublisher.publishPdf(book, {
         assetResolver: this.getAssetResolver(),
         signal: options?.signal,
+        ...(profile.kind === "print" ? { profile } : {}),
       });
       return {
         format: "pdf",
         bytes: publication.pdf,
+        pageCount: countPdfPages(publication.pdf),
+        profile,
         typstSource: publication.typstSource,
         diagnostics: publication.diagnostics,
       };
@@ -1945,6 +1955,15 @@ function wrapSessionForInvalidation(
       };
     },
   });
+}
+
+/**
+ * Pages in a PDF Typst wrote (its page objects are plain, not in object streams). Kept here
+ * rather than imported from @openbook/pdf, whose runtime code needs Node and this module also
+ * runs in the webview.
+ */
+export function countPdfPages(pdf: Uint8Array): number {
+  return [...new TextDecoder("latin1").decode(pdf).matchAll(/\/Type\s*\/Page(?![s\w])/g)].length;
 }
 
 function cloneValidationReport(

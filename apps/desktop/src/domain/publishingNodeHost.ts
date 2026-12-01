@@ -19,7 +19,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import type { Book } from "@openbook/book-model";
 import type { AssetResolver } from "@openbook/assets";
-import type { PdfPublication } from "@openbook/pdf";
+import type { PdfProfile, PdfPublication } from "@openbook/pdf";
 import type { ValidationReport, ValidatorService } from "@openbook/validator";
 
 const execFileAsync = promisify(execFile);
@@ -187,6 +187,8 @@ export const defaultPdfPublisher = {
       resourceRoot?: string | null;
       validatorRuntimeRoot?: string;
       pdfRuntimeRoot?: string;
+      /** ADR-0042: reading PDF (default) or a paperback interior. */
+      profile?: PdfProfile;
     },
   ): Promise<PdfPublication> {
     throwIfAborted(options.signal);
@@ -195,8 +197,13 @@ export const defaultPdfPublisher = {
       processBookAssets,
       serializeBookToTypst,
       resolveCreationTimestamp,
+      checkPrintImages,
+      printTrimSize,
+      PRINT_PAGE_LIMIT_MESSAGE,
       TypstRuntimeError,
     } = await import("@openbook/pdf");
+    const profile = options.profile ?? { kind: "reading" };
+    if (profile.kind === "print") printTrimSize(profile.trim);
     const {
       resolveDesktopPublishingRuntimes,
       packagedMissingRuntimeMessage,
@@ -240,22 +247,37 @@ export const defaultPdfPublisher = {
       );
     }
 
-    const typstSource = serializeBookToTypst(book, assetResult.resolvedImagesByAssetId);
+    const typstSource = serializeBookToTypst(book, assetResult.resolvedImagesByAssetId, profile);
     const creationTimestamp = resolveCreationTimestamp(book);
     throwIfAborted(options.signal);
 
-    const pdf = await invokeTypstCompileWithAbort({
-      typstExecutablePath,
-      fontPath,
-      typstSource,
-      creationTimestamp,
-      resolvedImages: assetResult.resolvedImagesByAssetId,
-      signal: options.signal,
-    });
+    let pdf: Uint8Array;
+    try {
+      pdf = await invokeTypstCompileWithAbort({
+        typstExecutablePath,
+        fontPath,
+        typstSource,
+        creationTimestamp,
+        resolvedImages: assetResult.resolvedImagesByAssetId,
+        signal: options.signal,
+      });
+    } catch (err: unknown) {
+      // ADR-0042 §2.1: the print source refuses books past the page limit with a plain message.
+      if (err instanceof Error && err.message.includes(PRINT_PAGE_LIMIT_MESSAGE)) {
+        throw new TypstRuntimeError("PRINT_PAGE_LIMIT_EXCEEDED", PRINT_PAGE_LIMIT_MESSAGE, { cause: err });
+      }
+      throw err;
+    }
+
+    // ADR-0042 §2.2: how sharp each picture prints, for paperback PDFs only.
+    const diagnostics =
+      profile.kind === "print"
+        ? [...assetResult.diagnostics, ...checkPrintImages(book, pdf, assetResult.resolvedImagesByAssetId)]
+        : assetResult.diagnostics;
 
     return {
       pdf,
-      diagnostics: assetResult.diagnostics,
+      diagnostics,
       typstSource,
     };
   },

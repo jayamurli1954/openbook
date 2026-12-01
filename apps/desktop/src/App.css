@@ -1349,6 +1349,29 @@ dd {
   color: var(--ob-ink-muted);
 }
 
+/* ADR-0042 Slice 3: the paperback card's trim list and hint. */
+.export-trim {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.export-trim select {
+  font: inherit;
+  min-height: 36px;
+  padding: 0 var(--ob-space-2);
+  border: 1px solid var(--ob-border-strong);
+  border-radius: var(--ob-radius);
+  background: var(--ob-surface);
+  color: var(--ob-ink);
+}
+
+.export-card p.export-hint {
+  flex: 0;
+  font-size: 0.8rem;
+}
+
 .export-status {
   margin: var(--ob-space-3) 0 0;
 }

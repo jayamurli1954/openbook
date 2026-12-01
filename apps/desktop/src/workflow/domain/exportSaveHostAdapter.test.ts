@@ -54,6 +54,8 @@ function fakeCoordinator(options?: {
     pdf: {
       format: "pdf" as const,
       bytes: bytes(4, 5),
+      pageCount: 1,
+      profile: { kind: "reading" as const },
       typstSource: "#set page()",
       diagnostics: [],
     },
@@ -171,7 +173,7 @@ test("maps EPUB and PDF export results to primary-only Save-As requests", () => 
   assert.equal(epub.companionFiles, undefined);
 
   const pdf = exportResultToSaveAsRequest(
-    { format: "pdf", bytes: bytes(2), typstSource: "", diagnostics: [] },
+    { format: "pdf", bytes: bytes(2), pageCount: 1, profile: { kind: "reading" }, typstSource: "", diagnostics: [] },
     "My Book",
   );
   assert.equal(pdf.format, "pdf");

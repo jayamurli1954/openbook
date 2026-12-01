@@ -937,6 +937,7 @@ export default function EditorSurface({ diagnostics }: EditorSurfaceProps = {}) 
         <PublishStep
           summary={summarizeBookCheck(validationReport)}
           exportController={exportController}
+          bookKey={coordinator.getState().binding?.projectId ?? null}
           onCheck={onCheckBook}
           onOpenSection={(sectionId) => {
             selectStep("write");

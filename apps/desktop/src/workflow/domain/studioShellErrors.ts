@@ -56,6 +56,7 @@ const BY_CODE: Record<string, string> = {
   PUBLISH_NOT_PERMITTED: "Check your book before exporting. Press Check my book.",
   CONFORMANCE_CHECK_FAILED: "The ebook didn’t pass the store-readiness check. Press Check my book to see what to fix.",
   RENDERER_COMPILER_FAILED: "Couldn’t make the PDF. Try again; if it keeps happening, open Diagnostics.",
+  PRINT_PAGE_LIMIT_EXCEEDED: "This book has more than 700 pages; paperback margins are only set for up to 700 pages.",
   OPERATION_ABORTED: "Export was stopped. Nothing was saved.",
   EXPORT_CANCELLED: "Export cancelled. Nothing was saved.",
   EXPORT_OVERWRITE_DECLINED: "Export cancelled. The existing file was kept.",
