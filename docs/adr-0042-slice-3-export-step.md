@@ -1,6 +1,6 @@
 # ADR-0042 Slice 3: Paperback PDF in the Export Step — Implementation Proposal
 
-- **Status:** In progress (this PR)
+- **Status:** Implemented on main (PR #215)
 - **Date:** 2026-12-01
 - **Parent architecture:** ADR-0042 — Print-Ready Paperback PDF Architecture, §2.3, §6 (trim kept per book on this computer), §7 Slice 3
 - **Scope:** the Publish step offers "PDF for a paperback" with a trim-size list. The desktop export passes the print profile to the engine and runs the picture check. After export, the step shows the page count and a short picture summary. The trim choice is remembered per book on this computer.
