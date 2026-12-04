@@ -60,6 +60,18 @@ export interface EpubPackageMetadata {
   rights?: string;
   /** Manifest id of the cover image (ADR-0038), written as the EPUB 2 cover meta. */
   coverImageId?: string;
+  /**
+   * What the book offers readers who use assistive technology, written as EPUB Accessibility
+   * 1.1 metadata (MVP gap G2). Features only; no conformance claim (maintainer, 2026-12-02).
+   */
+  accessibility?: EpubAccessibilityFacts;
+}
+
+export interface EpubAccessibilityFacts {
+  /** Pictures shown in the book, the cover included. */
+  readonly pictures: number;
+  /** How many of them have no text description. */
+  readonly undescribed: number;
 }
 
 /**

@@ -2647,3 +2647,79 @@ describe("@openbook/epub: ADR-0041 Slice 2 (lesson boxes)", () => {
     );
   }
 });
+
+describe("@openbook/epub: MVP gap G2 (accessibility metadata)", () => {
+  const PNG = Uint8Array.from(
+    Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+      "base64",
+    ),
+  );
+  const pictureBook = (language: "en" | "kn", alts: string[]) => {
+    const book = createBook({ title: language === "kn" ? "ಚಿತ್ರಗಳು" : "Pictures", language, authors: ["A"] });
+    book.metadata.identifier = `urn:uuid:5f0c1a2e-a110-4002-8000-00000000000${language === "kn" ? 2 : 1}`;
+    book.assets = alts.map((altText, i) => ({ id: `pic${i}`, kind: "image", fileName: `pic${i}.png`, mediaType: "image/png", altText, licence: "test" }));
+    book.chapters[0]!.blocks = [
+      { type: "paragraph", id: "p1", inlines: [{ type: "text", text: "Once upon a time." }] },
+      ...alts.map((_, i) => ({ type: "image" as const, id: `img${i}`, assetId: `pic${i}`, caption: [] })),
+    ];
+    return book;
+  };
+  const resolver: AssetResolver = { resolve: async () => PNG };
+  const opfOf = async (book: ReturnType<typeof createBook>) => {
+    const pkg = await buildEpubPackage(book, { assetResolver: resolver, modifiedDate: "2026-01-01T00:00:00Z" });
+    const opf = pkg.files.find((f) => f.path.endsWith(".opf"))!;
+    return typeof opf.content === "string" ? opf.content : new TextDecoder().decode(opf.content);
+  };
+  const metas = (opf: string, property: string) =>
+    [...opf.matchAll(new RegExp(`<meta property="${property}">([^<]*)</meta>`, "g"))].map((m) => m[1]);
+
+  it("a book without pictures is textual, with navigation features and no hazards", async () => {
+    const opf = await opfOf(createBook({ title: "Plain", language: "en", authors: ["A"] }));
+    assert.deepEqual(metas(opf, "schema:accessMode"), ["textual"]);
+    assert.deepEqual(metas(opf, "schema:accessModeSufficient"), ["textual"]);
+    assert.deepEqual(metas(opf, "schema:accessibilityFeature"), ["structuralNavigation", "tableOfContents", "readingOrder"]);
+    assert.deepEqual(metas(opf, "schema:accessibilityHazard"), ["none"]);
+    assert.match(metas(opf, "schema:accessibilitySummary")[0]!, /It has no pictures\.$/);
+    assert.doesNotMatch(opf, /conformsTo/, "features only, no conformance claim");
+  });
+
+  it("all pictures described adds alternativeText; some undescribed says so plainly", async () => {
+    const all = await opfOf(pictureBook("en", ["A river", "A tree"]));
+    assert.deepEqual(metas(all, "schema:accessMode"), ["textual", "visual"]);
+    assert.deepEqual(metas(all, "schema:accessModeSufficient"), ["textual", "textual,visual"]);
+    assert.ok(metas(all, "schema:accessibilityFeature").includes("alternativeText"));
+    assert.match(metas(all, "schema:accessibilitySummary")[0]!, /All 2 pictures have text descriptions\.$/);
+
+    const some = await opfOf(pictureBook("en", ["A river", " "]));
+    assert.deepEqual(metas(some, "schema:accessModeSufficient"), ["textual,visual"]);
+    assert.ok(!metas(some, "schema:accessibilityFeature").includes("alternativeText"));
+    assert.match(metas(some, "schema:accessibilitySummary")[0]!, /1 of 2 pictures have no text description\.$/);
+  });
+
+  for (const language of ["en", "kn"] as const) {
+    it(
+      `a ${language} book with accessibility metadata passes EPUBCheck 5.3.0 with no messages`,
+      { skip: !hasSpikeRuntime },
+      async () => {
+        const epubBytes = await buildEpub(pictureBook(language, ["A river", "A tree"]), {
+          assetResolver: resolver,
+          modifiedDate: "2026-01-01T00:00:00Z",
+        });
+        const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "openbook-a11y-epub-"));
+        const tempEpubPath = path.join(tempDir, "a11y.epub");
+        try {
+          await fs.writeFile(tempEpubPath, epubBytes);
+          const adapter = new EpubCheckSubprocessAdapter({ javaExecutablePath: javaExe, epubcheckJarPath: epubcheckJar });
+          const report = await adapter.validateEpub(tempEpubPath);
+          assert.equal(report.isValid, true, JSON.stringify(report.messages, null, 2));
+          assert.equal(report.summary.totalErrors, 0, JSON.stringify(report.messages));
+          assert.equal(report.summary.totalWarnings, 0, JSON.stringify(report.messages));
+          assert.equal(report.summary.totalFatal, 0);
+        } finally {
+          await fs.rm(tempDir, { recursive: true, force: true });
+        }
+      },
+    );
+  }
+});

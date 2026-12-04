@@ -165,6 +165,7 @@ PHASE 1 MVP (GUIDED BOOK CREATION)
 ├── ADR-0042 Slice 2 (picture check for print) [DONE — PR #213]
 ├── ADR-0042 Slice 3 (Export step: paperback choice) [DONE — PR #215]
 ├── ADR-0042 Slice 4 (hardening, closure) [DONE — PR #217; sequence closed]
+├── MVP gaps G2 + G3 (accessibility baseline, first-save id) [IN PROGRESS — this PR; see `docs/MVP-READY-REVIEW.md`, PR #219]
 │
 DTP & TYPOGRAPHY (FUTURE)
 ├── page model                   [requirements exist; NOT STARTED]
