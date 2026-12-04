@@ -167,6 +167,7 @@ PHASE 1 MVP (GUIDED BOOK CREATION)
 ├── ADR-0042 Slice 4 (hardening, closure) [DONE — PR #217; sequence closed]
 ├── MVP-READY gate review (`docs/MVP-READY-REVIEW.md`) [IN REVIEW — G2, G3 closed; G1 walkthrough pending]
 ├── MVP gaps G2 + G3 (accessibility baseline, first-save id) [DONE — PR #220]
+├── Write header section-title fix       [DONE — PR #191; ADR-0039 presentation]
 │
 DTP & TYPOGRAPHY (FUTURE)
 ├── page model                   [requirements exist; NOT STARTED]
