@@ -172,3 +172,28 @@ test("bound saveProject writes package even when session is already clean", asyn
     await coordinator.close();
   });
 });
+
+test("the first package save already writes the project's permanent id (MVP gap G3)", async () => {
+  await withTempRoot(async (parent) => {
+    const projectRoot = path.join(parent, "first.obproj");
+    const make = (seed: string) =>
+      new DesktopStudioCoordinator({ persistence: new SqliteProjectPersistence(new InMemorySqliteConnection()), idSeed: seed });
+    const first = make("first-save-id");
+    first.getSession().updateMetadata({ title: "First" });
+    first.bindPackageRoot(projectRoot);
+    await first.saveProject("First");
+    const bound = first.getState().binding?.projectId;
+    assert.ok(bound);
+    const onDisk = await openProjectPackage(projectRoot);
+    assert.equal(onDisk.ok, true);
+    if (onDisk.ok) assert.equal(onDisk.value.manifest.project.id, bound, "manifest id matches from the first save");
+
+    const reopened = make("first-save-id-open");
+    await reopened.openFromProjectPackage(projectRoot);
+    assert.equal(reopened.getState().binding?.projectId, bound);
+    const again = make("first-save-id-again");
+    await again.openFromProjectPackage(projectRoot);
+    assert.equal(again.getState().binding?.projectId, bound);
+    for (const c of [first, reopened, again]) await c.close();
+  });
+});

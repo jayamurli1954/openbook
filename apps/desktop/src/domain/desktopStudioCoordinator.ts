@@ -763,6 +763,10 @@ export class DesktopStudioCoordinator implements IDesktopStudioCoordinator {
     // authoritative. Commit it first; only then sync the SQLite session index.
     // Unbound sessions remain SQLite-only (no invented package path).
     if (this.#packageRoot !== null) {
+      // The session is bound to this project only after the SQLite save below; until then the
+      // package would be written with the placeholder id. Use the project's own id from the
+      // first save, so the manifest never changes id between saves (MVP gap G3).
+      if (!this.#binding) this.#packageProjectId = project.metadata.id;
       await this.#commitBoundPackage();
     }
 

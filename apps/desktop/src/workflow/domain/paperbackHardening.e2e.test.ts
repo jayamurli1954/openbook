@@ -149,10 +149,6 @@ for (const spec of SPECS) {
       // 2. Package Save → Open in a new studio.
       first.bindPackageRoot(projectRoot);
       await first.saveProject(spec.title);
-      // The first package save writes a placeholder project id; every later save (autosave
-      // included) writes the stable one that reopening uses. Found in Slice 4; see the
-      // closure record §5. Save once more, as autosave would after the next edit.
-      await first.saveProject(spec.title);
       const projectId = first.getState().binding?.projectId ?? null;
       assert.ok(projectId);
       const opened = coordinatorFor(`paperback-harden-${spec.language}-open`);

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import type { EpubManifestItem, EpubPackageMetadata } from "./types.js";
+import type { EpubAccessibilityFacts, EpubManifestItem, EpubPackageMetadata } from "./types.js";
 import { escapeXmlAttr, escapeXmlText } from "./xml-utils.js";
 
 export interface OpfSerializerOptions {
@@ -50,6 +50,13 @@ export function serializeOpfDocument(options: OpfSerializerOptions): string {
     metaLines.push(`    <meta name="cover" content="${escapeXmlAttr(metadata.coverImageId)}" />`);
   }
 
+  // EPUB Accessibility 1.1 metadata (MVP gap G2): features only, no conformance claim.
+  if (metadata.accessibility) {
+    for (const [property, value] of accessibilityMetadata(metadata.accessibility)) {
+      metaLines.push(`    <meta property="${property}">${escapeXmlText(value)}</meta>`);
+    }
+  }
+
   // Mandatory EPUB 3.3 modified timestamp
   metaLines.push(`    <meta property="dcterms:modified">${escapeXmlText(metadata.modified)}</meta>`);
 
@@ -75,4 +82,36 @@ ${spineLines.join("\n")}
   </spine>
 </package>
 `;
+}
+
+/**
+ * EPUB Accessibility 1.1 properties derived from the book: how it can be read, what helps
+ * readers find their way, and a plain summary. Pictures count as described only when every
+ * one has a text description.
+ */
+export function accessibilityMetadata(facts: EpubAccessibilityFacts): Array<[string, string]> {
+  const { pictures, undescribed } = facts;
+  const allDescribed = pictures > 0 && undescribed === 0;
+  const lines: Array<[string, string]> = [["schema:accessMode", "textual"]];
+  if (pictures > 0) lines.push(["schema:accessMode", "visual"]);
+  if (pictures === 0 || allDescribed) lines.push(["schema:accessModeSufficient", "textual"]);
+  if (pictures > 0) lines.push(["schema:accessModeSufficient", "textual,visual"]);
+  for (const feature of ["structuralNavigation", "tableOfContents", "readingOrder"]) {
+    lines.push(["schema:accessibilityFeature", feature]);
+  }
+  if (allDescribed) lines.push(["schema:accessibilityFeature", "alternativeText"]);
+  lines.push(["schema:accessibilityHazard", "none"]);
+  const pictureSentence =
+    pictures === 0
+      ? "It has no pictures."
+      : allDescribed
+        ? pictures === 1
+          ? "Its picture has a text description."
+          : `All ${pictures} pictures have text descriptions.`
+        : `${undescribed} of ${pictures} ${pictures === 1 ? "picture has" : "pictures have"} no text description.`;
+  lines.push([
+    "schema:accessibilitySummary",
+    `This ebook has a table of contents and headings for navigation, and its text follows the reading order. ${pictureSentence}`,
+  ]);
+  return lines;
 }

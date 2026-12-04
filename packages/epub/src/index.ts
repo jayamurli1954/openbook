@@ -2,6 +2,7 @@
 
 export type {
   AssetResolver,
+  EpubAccessibilityFacts,
   EpubArchiveOptions,
   EpubBuildOptions,
   EpubManifestItem,
@@ -18,6 +19,7 @@ export {
   UnsupportedContentError,
 } from "./types.js";
 export { buildEpub, buildEpubPackage } from "./epub-builder.js";
+export { accessibilityMetadata } from "./opf-serializer.js";
 export { buildEpubArchive } from "./archive/epub-archive.js";
 export {
   processBookAssets,
