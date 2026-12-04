@@ -1,6 +1,6 @@
 # MVP Gaps G2 + G3: Accessibility Baseline and Stable First-Save Id — Implementation Proposal
 
-- **Status:** In progress (this PR)
+- **Status:** Implemented on main (PR #220)
 - **Date:** 2026-12-01
 - **Parent:** `docs/MVP-READY-REVIEW.md` §4 (gaps G2, G3) and §6 (maintainer: "Close gaps first")
 - **Scope:**
