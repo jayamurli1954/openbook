@@ -274,6 +274,7 @@ export async function buildEpubPackage(
     publisher: book.metadata.publisher || undefined,
     rights: book.metadata.rights || undefined,
     ...(cover ? { coverImageId: cover.manifestId } : {}),
+    accessibility: accessibilityFacts(book),
   };
 
   // 5. Generate package files
@@ -387,3 +388,15 @@ export async function buildEpub(
   return buildEpubArchive(pkg, { archiveDate: options?.modifiedDate });
 }
 
+
+/** Pictures shown in the book (the cover included) and how many lack a text description. */
+function accessibilityFacts(book: Readonly<Book>): { pictures: number; undescribed: number } {
+  const altById = new Map((book.assets ?? []).map((asset) => [asset.id, asset.altText ?? ""]));
+  const shown: string[] = [];
+  for (const section of [...(book.frontMatter ?? []), ...(book.chapters ?? []), ...(book.backMatter ?? [])]) {
+    for (const block of section.blocks) if (block.type === "image") shown.push(block.assetId);
+  }
+  const coverId = book.publishing?.coverAssetId?.trim();
+  if (coverId) shown.push(coverId);
+  return { pictures: shown.length, undescribed: shown.filter((id) => !(altById.get(id) ?? "").trim()).length };
+}

@@ -1,6 +1,6 @@
 # OpenBook — MVP-READY Gate Review
 
-- **Status:** Review: **not yet declared**. Three gaps remain (§4); the maintainer chose to close them before declaring (§6).
+- **Status:** Review: **not yet declared**. G2 and G3 are closed (PR #220); G1, the first-time walkthrough, remains (§4, §6).
 - **Date:** 2026-12-01
 - **Baseline:** `main` at `efc16b4` (PR #218, ADR-0042 closed)
 - **Authority:** ROADMAP.md §3, Phase 1 — MVP Acceptance Gate (`MVP-READY`)
@@ -42,9 +42,9 @@ The gate's workflow is *create book → chapters → write → design → metada
 | 6 | Images render correctly | Picture import, EPUB/HTML/PDF picture tests, PR #194 fix; real book's 26 pictures in Kindle Previewer and KDP | Met |
 | 7 | Unicode content works | Kannada and mixed-script fixtures across the Book Model, editor, package, and all engines | Met |
 | 8 | At least one Indic-script fixture works | `kannada-prose`, `indic-conjunct-shaping`, `mixed-english-kannada` fixtures; Kannada e2e tests in every hardening suite | Met |
-| 9 | Accessibility baseline checks pass | The app UI has colour-contrast and keyboard tests (ADR-0039 Slice 7). Books get picture descriptions with a `MISSING_ALT_TEXT` note when absent, `lang`, nav and landmarks, and lesson boxes as `role="note"`. **But** no accessibility baseline is written down, and the EPUB has **no accessibility metadata** (`schema:accessMode`, `accessibilityFeature`, `accessibilityHazard`, `accessibilitySummary`). KDP asked about accessibility on upload. | **Gap G2** |
+| 9 | Accessibility baseline checks pass | The app UI has colour-contrast and keyboard tests (ADR-0039 Slice 7). Books get picture descriptions with a `MISSING_ALT_TEXT` note when absent, `lang`, nav and landmarks, and lesson boxes as `role="note"`. **But** no accessibility baseline is written down, and the EPUB has **no accessibility metadata** (`schema:accessMode`, `accessibilityFeature`, `accessibilityHazard`, `accessibilitySummary`). KDP asked about accessibility on upload. | **Closed — PR #220:** `docs/ACCESSIBILITY-BASELINE.md` written; every EPUB declares EPUB Accessibility 1.1 features (no conformance claim); the real book declares `alternativeText` and passes EPUBCheck with 0 messages |
 | 10 | Import/export round-trip tests for supported formats | Markdown and Word import tests; editor ↔ Book round trip; package round trip; EPUB/HTML/PDF determinism | Met |
-| 11 | No data loss in normal save/reload | Save/reload tests above; PR #194 fixed pictures turning into text in Write. Slice 4 of ADR-0042 found that the **first** package save writes a placeholder project id; later saves fix it. No content is lost, but a per-book setting can be. | **Gap G3** (minor) |
+| 11 | No data loss in normal save/reload | Save/reload tests above; PR #194 fixed pictures turning into text in Write. Slice 4 of ADR-0042 found that the **first** package save writes a placeholder project id; later saves fix it. No content is lost, but a per-book setting can be. | **Closed — PR #220:** the first package save writes the permanent project id (regression test) |
 | 12 | Automated unit and integration tests pass | 12 workspaces, 885 tests, 0 failed, 0 skipped locally (2026-12-01); CI green on every merge | Met |
 | 13 | Critical-path end-to-end tests pass | 12 end-to-end suites (start, write, structure, design, metadata, cover, Word import, lesson box, export/save, paperback) pass | Met |
 
